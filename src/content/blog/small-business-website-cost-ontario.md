@@ -1,7 +1,7 @@
 ---
 title: How much does a small business website cost in Ontario?
 description: "Real price ranges for an Ontario small business website in 2026: do-it-yourself builders, designers and monthly plans, the costs people forget, and how to compare quotes."
-date: "2026-11-16"
+date: "2026-11-27"
 topic: Website cost
 faq:
   - q: Is HST added to website prices in Ontario?
