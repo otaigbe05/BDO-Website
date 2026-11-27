@@ -56,6 +56,15 @@ for (const page of PAGES) {
   fs.writeFileSync(out, headFor(base, page));
 }
 
+// Missing pages: Vercel serves dist/404.html with a real 404 status for any address that is not a
+// file or one of the app's private routes (vercel.json). Before this, every unknown address showed
+// the home page with status 200, which Search Console reported as "Soft 404" and as duplicates of
+// the home page. The app then shows its own "Page not found" screen (NotFoundPage).
+fs.writeFileSync(path.join(dist, '404.html'), base
+  .replace(/<title>[^<]*<\/title>/, '<title>Page not found | BDO Analytics Solutions</title>')
+  .replace(/\s*<link data-seo rel="canonical"[^>]*>/, '')
+  .replace('</head>', '<meta name="robots" content="noindex" />\n</head>'));
+
 // ---------- Blog (src/content/blog/*.md, read through src/lib/blog-core.js) ----------
 // Each post gets its own HTML file with its title, description, share image, Article data and the
 // full article inside #root, so search engines and link previews see the post before the app loads
