@@ -18,7 +18,11 @@
       "destination": "https://omis-showcase.pages.dev/templates/$1"
     },
     {
-      "source": "/((?!api/|templates/).*)",
+      "source": "/site/(.*)",
+      "destination": "/"
+    },
+    {
+      "source": "/newsletter/(.*)",
       "destination": "/"
     }
   ]
