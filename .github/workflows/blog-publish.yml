@@ -1,0 +1,39 @@
+# Publishes scheduled blog posts on their date (Toronto time). A post dated in the future is left
+# out of the live site (src/lib/blog-core.js sortPosts); this checks each morning whether a post is
+# due but not live yet and, if so, pushes an empty commit so Vercel builds and publishes it.
+# Runs twice (about 5:20 and 9:20 am Toronto) because GitHub's scheduled runs can start late.
+name: blog-publish
+
+on:
+  schedule:
+    - cron: '20 10 * * *'
+    - cron: '20 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish any post that is due
+        run: |
+          due=$(node tools/blog-due.mjs)
+          if [ -z "$due" ]; then echo "[OK] Nothing due today."; exit 0; fi
+          echo "[..] Due today, not live yet: $due"
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git commit --allow-empty -m "Blog: publish $(echo $due | tr '\n' ' ')[scheduled]"
+          git push origin HEAD:main
+          echo "[OK] Build started; the post is live in a few minutes." >> "$GITHUB_STEP_SUMMARY"

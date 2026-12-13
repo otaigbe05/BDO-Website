@@ -62,7 +62,7 @@ const BlogPost = () => {
             <h1 className="mt-2 text-3xl font-extrabold leading-tight text-white md:text-5xl">{meta.title}</h1>
             <p className="mt-4 max-w-3xl text-lg text-slate-200">{meta.description}</p>
             <p className="mt-5 text-sm text-slate-300">
-              Published {longDate(meta.date)}{meta.updated && meta.updated !== meta.date ? ` \u00b7 Last reviewed ${longDate(meta.updated)}` : ''} &middot; {post.minutes} min read
+              {post.scheduled ? 'Scheduled for' : 'Published'} {longDate(meta.date)}{meta.updated && meta.updated !== meta.date ? ` \u00b7 Last reviewed ${longDate(meta.updated)}` : ''} &middot; {post.minutes} min read
             </p>
           </div>
         </header>

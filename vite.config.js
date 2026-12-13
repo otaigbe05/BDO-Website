@@ -1,6 +1,7 @@
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { createLogger, defineConfig } from 'vite';
+import { torontoToday } from './src/lib/blog-core.js';
 import inlineEditPlugin from './plugins/visual-editor/vite-plugin-react-inline-editor.js';
 import editModeDevPlugin from './plugins/visual-editor/vite-plugin-edit-mode.js';
 import iframeRouteRestorationPlugin from './plugins/vite-plugin-iframe-route-restoration.js';
@@ -279,6 +280,12 @@ logger.error = (msg, options) => {
 
 export default defineConfig({
 	customLogger: logger,
+	// The blog (src/lib/blog.js): posts dated after the build's Toronto date stay hidden, except on
+	// preview builds and in local development, where they show marked "Scheduled".
+	define: {
+		__BLOG_TODAY__: JSON.stringify(torontoToday()),
+		__BLOG_SHOW_SCHEDULED__: JSON.stringify(isDev || process.env.VERCEL_ENV === 'preview'),
+	},
 	plugins: [
 		...(isDev ? [inlineEditPlugin(), editModeDevPlugin(), iframeRouteRestorationPlugin(), selectionModePlugin()] : []),
 		react(),

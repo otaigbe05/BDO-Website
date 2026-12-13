@@ -195,9 +195,35 @@ export function parsePost(slug, raw) {
   return { slug, meta, html, headings, words, minutes: Math.max(1, Math.round(words / 220)) };
 }
 
-/** Newest first; drafts left out. */
-export function sortPosts(posts) {
-  return posts.filter((p) => !p.meta.draft).sort((a, b) => b.meta.date.localeCompare(a.meta.date) || a.slug.localeCompare(b.slug));
+/** Today's date in Toronto, "2026-12-17": a post goes live on its date, Toronto time. */
+export const torontoToday = (d = new Date()) => d.toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+
+/**
+ * Newest first; drafts left out. A post dated after `today` is scheduled: it stays off the site,
+ * the feed and the sitemap until a build on or after its date (the blog-publish workflow starts
+ * that build on the morning it is due). Preview builds pass showScheduled to show them, marked.
+ */
+export function sortPosts(posts, { today = torontoToday(), showScheduled = false } = {}) {
+  return posts
+    .filter((p) => !p.meta.draft)
+    .map((p) => ({ ...p, scheduled: p.meta.date > today }))
+    .filter((p) => showScheduled || !p.scheduled)
+    .sort((a, b) => b.meta.date.localeCompare(a.meta.date) || a.slug.localeCompare(b.slug));
+}
+
+/**
+ * A post may only link to posts that are out by its own date (else the link would be a "not
+ * found" on the day it is published). Checked at build time over every post, scheduled or not.
+ */
+export function checkLinks(posts) {
+  const live = posts.filter((p) => !p.meta.draft);
+  for (const p of live) {
+    for (const [, slug] of p.html.matchAll(/href="\/blog\/([a-z0-9-]+)"/g)) {
+      const target = live.find((t) => t.slug === slug);
+      if (!target) fail(p.slug, `links to /blog/${slug}, which is not a post.`);
+      if (target.meta.date > p.meta.date) fail(p.slug, `links to /blog/${slug}, which only comes out on ${target.meta.date} (after this post's date ${p.meta.date}).`);
+    }
+  }
 }
 
 /** "2026-11-15" -> "November 15, 2026". */

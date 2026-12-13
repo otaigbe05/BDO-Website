@@ -6,7 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import { TRADES } from '../src/data/trades.js';
-import { parsePost, sortPosts, longDate, jsonLd, rss, BLOG_TITLE, BLOG_DESCRIPTION } from '../src/lib/blog-core.js';
+import { parsePost, sortPosts, checkLinks, torontoToday, longDate, jsonLd, rss, BLOG_TITLE, BLOG_DESCRIPTION } from '../src/lib/blog-core.js';
 
 const SITE = 'https://www.bdoanalyticssolutions.com';
 const GALLERY = 'https://omis-showcase.pages.dev/templates/catalog.json';
@@ -70,11 +70,12 @@ fs.writeFileSync(path.join(dist, '404.html'), base
 // full article inside #root, so search engines and link previews see the post before the app loads
 // (the app then renders the same post in its place). /blog lists the posts the same way.
 const blogDir = path.resolve('src/content/blog');
-const posts = sortPosts(
-  (fs.existsSync(blogDir) ? fs.readdirSync(blogDir) : [])
-    .filter((f) => f.endsWith('.md'))
-    .map((f) => parsePost(f.replace(/\.md$/, ''), fs.readFileSync(path.join(blogDir, f), 'utf8'))),
-);
+const allPosts = (fs.existsSync(blogDir) ? fs.readdirSync(blogDir) : [])
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => parsePost(f.replace(/\.md$/, ''), fs.readFileSync(path.join(blogDir, f), 'utf8')));
+checkLinks(allPosts);
+// Scheduled posts (dated after today, Toronto time) are left out of live builds; previews show them.
+const posts = sortPosts(allPosts, { today: torontoToday(), showScheduled: process.env.VERCEL_ENV === 'preview' });
 const shareImage = (slug) => (fs.existsSync(path.resolve('public/blog', `${slug}.png`)) ? `${SITE}/blog/${slug}.png` : `${SITE}/og.png`);
 const withBody = (html, body, extraHead = '') => html
   .replace('</head>', `${extraHead}</head>`)
@@ -132,4 +133,5 @@ ${urls.map(([u, p, mod]) => `  <url><loc>${SITE}${u}</loc><lastmod>${mod ?? toda
 </urlset>
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), xml);
-console.log(`[seo] ${PAGES.length} page heads, ${posts.length} blog posts, ${urls.length} sitemap URLs`);
+const waiting = allPosts.filter((p) => !p.meta.draft && p.meta.date > torontoToday()).map((p) => `${p.slug} (${p.meta.date})`);
+console.log(`[seo] ${PAGES.length} page heads, ${posts.length} blog posts, ${urls.length} sitemap URLs${waiting.length ? `; scheduled: ${waiting.join(', ')}` : ''}`);
