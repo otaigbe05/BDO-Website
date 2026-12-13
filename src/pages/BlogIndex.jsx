@@ -57,7 +57,7 @@ const BlogIndex = () => {
                       <h2 className="mt-2 text-lg font-extrabold leading-snug text-slate-900 group-hover:text-blue-800">{p.meta.title}</h2>
                       <p className="mt-2 flex-1 text-sm text-slate-600">{p.meta.description}</p>
                       <p className="mt-4 flex items-center justify-between text-xs font-semibold text-slate-500">
-                        <span>{longDate(p.meta.date)} &middot; {p.minutes} min read</span>
+                        <span>{p.scheduled ? `Scheduled for ${longDate(p.meta.date)} (preview only)` : longDate(p.meta.date)} &middot; {p.minutes} min read</span>
                         <ArrowRight className="h-4 w-4 text-blue-700" aria-hidden="true" />
                       </p>
                     </div>
