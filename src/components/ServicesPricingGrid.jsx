@@ -16,10 +16,10 @@ const ServicesPricingGrid = () => {
       delay: 0
     },
     { 
-      title: "OMIS Implementation", 
-      price: "from $499", 
-      period: "one-time",
-      desc: "Full setup including data migration and training.",
+      title: "OMIS setup", 
+      price: "Free", 
+      period: "with every plan",
+      desc: "No setup fees. We set up OMIS with you on a screen-share, usually in one evening.",
       color: "text-teal-700",
       bgHover: "hover:border-teal-400",
       delay: 0.1

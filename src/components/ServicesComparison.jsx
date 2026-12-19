@@ -73,7 +73,7 @@ const ServicesComparison = () => {
                                 onMouseEnter={() => setHoveredColumn('omis')}
                                 onMouseLeave={() => setHoveredColumn(null)}
                             >
-                                OMIS Implementation
+                                OMIS
                             </th>
                         </tr>
                     </thead>

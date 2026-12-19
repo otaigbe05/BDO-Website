@@ -5,10 +5,10 @@ import ServicePathFeatureList from './ServicePathFeatureList';
 
 const ServiceOmisBlock = () => {
   const features = [
-    "System Setup & Configuration",
-    "Data Migration from Legacy Tools",
-    "Comprehensive Staff Training",
-    "Ongoing Technical Support"
+    "Services, staff and deposit rules set up with you",
+    "Waivers and reminders switched on",
+    "On a screen-share, usually in one evening",
+    "Help from the people who built OMIS"
   ];
 
   const gridItems = [
@@ -32,13 +32,13 @@ const ServiceOmisBlock = () => {
           >
              <ServicePathFeatureList 
               icon={Settings}
-              pathName="Implementation Path"
-              title="OMIS Implementation Services"
-              description="Most businesses are fully set up in 2–4 weeks. We don't just hand you a login — we guide your team from Day 1 to ensure full adoption."
+              pathName="OMIS setup"
+              title="OMIS setup, no setup fee"
+              description="No setup fees. We set up OMIS with you so your booking page works from day one."
               features={features}
-              price="$499"
-              pricePeriod=" one-time"
-              ctaLabel="Start Implementation"
+              price="Free"
+              pricePeriod=" with every plan"
+              ctaLabel="Book a demo"
               ctaLink="/book-demo"
               themeColor="teal"
             />
