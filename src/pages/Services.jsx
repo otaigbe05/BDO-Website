@@ -24,10 +24,10 @@ const Services = () => {
     return (
         <div className="bg-white font-sans text-slate-900 min-h-screen">
             <Helmet>
-                <title>Data Analytics Services | Power BI & OMIS Implementation | BDO Analytics Solutions</title>
-                <meta name="description" content="Professional data analytics services including Power BI consulting, custom dashboards, data cleanup, and OMIS CRM implementation for small businesses." />
+                <title>Data Analytics Services | Power BI & OMIS setup | BDO Analytics Solutions</title>
+                <meta name="description" content="Professional data analytics services including Power BI consulting, custom dashboards, data cleanup, and OMIS booking setup (no setup fee) for small businesses." />
                 <link rel="canonical" href={siteUrl} />
-                <meta property="og:title" content="Data Analytics Services | Power BI & OMIS Implementation" />
+                <meta property="og:title" content="Data Analytics Services | Power BI & OMIS setup" />
                 <meta property="og:description" content="Professional analytics services tailored for small business growth." />
             </Helmet>
 
@@ -64,7 +64,7 @@ const Services = () => {
                                 </Button>
                             </motion.div>
 
-                            {/* Option 2: OMIS Implementation */}
+                            {/* Option 2: OMIS setup */}
                             <motion.div 
                                 initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}
                                 className="bg-slate-900 p-8 rounded-3xl shadow-xl border border-slate-800 hover:-translate-y-1 transition-all duration-300 flex flex-col relative overflow-hidden"
@@ -73,7 +73,7 @@ const Services = () => {
                                 <div className="w-16 h-16 bg-blue-900/50 rounded-2xl flex items-center justify-center mb-6 border border-blue-800/50 relative z-10">
                                     <Rocket className="w-8 h-8 text-blue-400" />
                                 </div>
-                                <h3 className="text-2xl font-bold text-white mb-3 relative z-10">OMIS Implementation</h3>
+                                <h3 className="text-2xl font-bold text-white mb-3 relative z-10">OMIS setup, no setup fee</h3>
                                 <p className="text-slate-300 font-medium mb-8 flex-grow relative z-10">
                                     Get set up on OMIS, our booking, deposit, and waiver platform for appointment-based businesses. Live today for tattoo and piercing studios, barbershops, auto repair shops, spas and salons, and personal trainers.
                                 </p>
