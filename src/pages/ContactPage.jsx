@@ -124,7 +124,7 @@ const ContactPage = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="lg:col-span-3 bg-white p-8 md:p-12 rounded-3xl shadow-xl shadow-slate-200/50 border-2 border-slate-200"
+              className="min-w-0 lg:col-span-3 bg-white p-6 sm:p-8 md:p-12 rounded-3xl shadow-xl shadow-slate-200/50 border-2 border-slate-200"
             >
               <h3 className="text-2xl font-extrabold mb-8 text-slate-900">Send Us a Message</h3>
               <form
@@ -184,7 +184,7 @@ const ContactPage = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="lg:col-span-2 space-y-6"
+              className="min-w-0 lg:col-span-2 space-y-6 break-words"
             >
               <div className="bg-white p-8 rounded-3xl shadow-md border-2 border-slate-200 hover:border-blue-300 transition-colors">
                 <div className="flex items-center gap-4">
