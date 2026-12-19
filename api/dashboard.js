@@ -170,7 +170,22 @@ async function verify(res, email, code) {
 }
 
 export default async function handler(req, res) {
-  await handle(res, async () => {
+  // On previews only, show the owner the real reason for a failure (setting names and database
+  // messages, never keys); the live site keeps the plain "something went wrong" message.
+  if (isPreview()) {
+    try {
+      return await route(req, res);
+    } catch (err) {
+      console.error(err);
+      const why = String(err?.message ?? err).replace(/(sk|rk|re|eyJ)[A-Za-z0-9_.-]{8,}/g, '[hidden]').slice(0, 240);
+      return reply(res, 500, { ok: false, error: `Preview problem: ${why}` });
+    }
+  }
+  await handle(res, () => route(req, res));
+}
+
+async function route(req, res) {
+  {
     if (req.method === 'GET') {
       const email = readSession(req);
       if (!email || !(await allowed(email))) return reply(res, 200, { ok: true, signedIn: false });
@@ -185,5 +200,5 @@ export default async function handler(req, res) {
     if (action === 'code') return sendCode(res, norm(email));
     if (action === 'verify') return verify(res, norm(email), code);
     return reply(res, 400, { ok: false, error: 'Not allowed.' });
-  });
+  }
 }
