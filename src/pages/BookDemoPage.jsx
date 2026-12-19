@@ -54,16 +54,16 @@ const BookDemoPage = () => {
 
   const benefits = [
     "Personalized walkthrough of OMIS features tailored to your industry",
-    "Explore live dashboards built from sample business data",
-    "Discover actionable insights and get your questions answered",
-    "No obligation — just clear paths to better decision-making"
+    "See the booking page your clients would use, with deposits and waivers",
+    "Get your questions answered by the person who built OMIS",
+    "No obligation: you can also try OMIS free for 14 days"
   ];
 
   return (
     <div className="bg-slate-50 font-sans min-h-screen">
       <Helmet>
         <title>Book a Free Demo | See OMIS in Action | BDO Analytics Solutions</title>
-        <meta name="description" content="Schedule a personalized demo of OMIS. See how our analytics platform can transform your business data into clear insights." />
+        <meta name="description" content="Schedule a personalized demo of OMIS. See how OMIS handles online booking, deposits, waivers and reminders for appointment-based businesses." />
         <link rel="canonical" href={siteUrl} />
       </Helmet>
 
@@ -71,7 +71,7 @@ const BookDemoPage = () => {
 
       <HeroSection
             headline="Book Your OMIS Demo"
-            subheadline="Get a personalized demo tailored to your business. See exactly how OMIS turns your data into actionable insights."
+            subheadline="Get a personalized demo tailored to your business. See how OMIS takes bookings and deposits for you and cuts no-shows, set up for your kind of business."
             primaryCtaText="Skip to Form"
             primaryCtaLink="#booking-form"
             secondaryCtaText="Try OMIS Now"
@@ -189,10 +189,11 @@ const BookDemoPage = () => {
                         className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none bg-slate-50 transition-all text-slate-900 appearance-none"
                       >
                         <option value="" disabled>Select industry</option>
-                        <option value="Retail">Retail</option>
-                        <option value="Healthcare">Healthcare</option>
-                        <option value="Manufacturing">Manufacturing</option>
-                        <option value="Finance">Finance</option>
+                        <option value="Tattoo studio">Tattoo studio</option>
+                        <option value="Barbershop">Barbershop</option>
+                        <option value="Spa or salon">Spa or salon</option>
+                        <option value="Auto shop">Auto shop</option>
+                        <option value="Personal training">Personal training</option>
                         <option value="Other">Other</option>
                       </select>
                       <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
