@@ -118,6 +118,7 @@ const Header = () => {
                         <div className="flex items-center gap-3">
                            {/* One button for all three products; each card on the home page carries its own. */}
                            <div className="hidden xl:flex items-center gap-3">
+                                <Link to="/dashboard" className="text-sm font-bold text-slate-700 hover:text-blue-800 underline-offset-4 hover:underline">Client sign-in</Link>
                                 <Button asChild className="bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-md rounded-xl transition-all hover:scale-105 ml-2">
                                     <Link to="/contact">Book a call</Link>
                                 </Button>
@@ -167,6 +168,9 @@ const Header = () => {
                             <a href="/templates/" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-2 px-4 py-3 rounded-xl text-base font-extrabold text-slate-900 hover:text-blue-800 hover:bg-blue-50 transition-colors">
                                 See all the website designs
                             </a>
+                            <Link to="/dashboard" onClick={() => setIsMenuOpen(false)} className="block px-4 py-3 rounded-xl text-base font-extrabold text-slate-900 hover:text-blue-800 hover:bg-blue-50 transition-colors">
+                                Client sign-in
+                            </Link>
                             <div className="pt-4 flex flex-col gap-3 px-1">
                                 <Button asChild className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-md rounded-xl py-6">
                                     <Link to="/contact" onClick={() => setIsMenuOpen(false)}>Book a call</Link>
