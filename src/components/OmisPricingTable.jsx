@@ -1,37 +1,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { OMIS_PLANS, money } from '@/data/pricing';
 
 const P = Object.fromEntries(OMIS_PLANS.map((p) => [p.name, p]));
 
-const plans = [
-  {
-    name: "Starter",
-    monthly: money(P.Starter.monthly),
-    annual: money(P.Starter.annual),
-    summary: "1 user · up to 200 clients · 1 location",
-    features: ["Appointments and calendar", "Invoice management", "Basic reporting", "Email support"],
-    highlight: false,
-  },
-  {
-    name: "Professional",
-    monthly: money(P.Professional.monthly),
-    annual: money(P.Professional.annual),
-    summary: "Up to 5 users · unlimited clients · up to 5 locations",
-    features: ["Advanced analytics and reports", "SMS reminders", "Bulk data import", "API access", "Priority support"],
-    highlight: true,
-  },
-  {
-    name: "Enterprise",
-    monthly: money(P.Enterprise.monthly),
-    annual: money(P.Enterprise.annual),
-    summary: "Unlimited users, clients, and locations",
-    features: ["Custom integrations", "Dedicated account manager", "24/7 support"],
-    highlight: false,
-  },
-];
+// Only the price and users here; every feature is listed on omis-crm.com/pricing, so the two
+// sites can never disagree.
+const plans = OMIS_PLANS.map((p) => ({
+  name: p.name,
+  monthly: money(p.monthly),
+  annual: money(p.annual),
+  summary: p.users,
+  highlight: Boolean(p.popular),
+}));
 
 const OmisPricingTable = () => {
   return (
@@ -64,14 +46,12 @@ const OmisPricingTable = () => {
               <p className="text-sm text-slate-500 mt-1">or {plan.annual}/year</p>
             </div>
 
-            <ul className="flex-1 space-y-3 mb-8">
-              {plan.features.map((f) => (
-                <li key={f} className="flex items-start gap-3 text-sm text-slate-600">
-                  <Check className="w-5 h-5 text-emerald-500 shrink-0" />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
+            <p className="flex-1 mb-8 text-sm text-slate-600">
+              Booking, deposits, waivers and reminders.{' '}
+              <a href="https://www.omis-crm.com/pricing" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-semibold hover:underline">
+                See everything in {plan.name}
+              </a>
+            </p>
 
             <Button
               asChild
