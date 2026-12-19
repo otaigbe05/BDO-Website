@@ -1,29 +1,8 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, ExternalLink, TrendingUp, Zap, Clock, BarChart3 } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
-const AnimatedCounter = ({ end, suffix = "", duration = 2 }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-
-  useEffect(() => {
-    if (isInView) {
-      let startTime;
-      const animate = (time) => {
-        if (!startTime) startTime = time;
-        const progress = Math.min((time - startTime) / (duration * 1000), 1);
-        setCount(Math.floor(progress * end));
-        if (progress < 1) requestAnimationFrame(animate);
-      };
-      requestAnimationFrame(animate);
-    }
-  }, [isInView, end, duration]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-};
 
 const HeroSection = ({ 
   headline, 
@@ -46,13 +25,6 @@ const HeroSection = ({
   
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "40%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-
-  const stats = [
-    { icon: <TrendingUp className="w-5 h-5" />, value: 40, suffix: "%", label: "Up to", mainLabel: "Potential Lift*" },
-    { icon: <Zap className="w-5 h-5" />, value: 10, suffix: "x", label: "Up to", mainLabel: "Faster Reporting*" },
-    { icon: <Clock className="w-5 h-5" />, value: 8, suffix: " hrs", label: "Up to", mainLabel: "Saved Weekly*" },
-    { icon: <BarChart3 className="w-5 h-5" />, value: 3, suffix: "", label: "", mainLabel: "Simple Steps" },
-  ];
 
   return (
     <motion.section 
@@ -175,50 +147,6 @@ const HeroSection = ({
                  </Button>
             </motion.div>
 
-            {/* Animated Stat Cards */}
-            <motion.div 
-              className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto"
-              initial="hidden"
-              animate="visible"
-              variants={{
-                hidden: { opacity: 0 },
-                visible: {
-                  opacity: 1,
-                  transition: { staggerChildren: 0.1, delayChildren: 0.7 }
-                }
-              }}
-            >
-              {stats.map((stat, idx) => (
-                <motion.div 
-                  key={idx}
-                  variants={{
-                    hidden: { opacity: 0, y: 20 },
-                    visible: { opacity: 1, y: 0 }
-                  }}
-                  className="bg-white/80 backdrop-blur-md border border-slate-200 shadow-sm p-4 rounded-2xl flex flex-col items-center justify-center hover:bg-white transition-colors"
-                >
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 mb-2">
-                    {stat.icon}
-                  </div>
-                  <div className="text-2xl font-black text-slate-900 mb-1">
-                    {stat.label && <span className="text-sm font-bold mr-1">{stat.label}</span>}
-                    <AnimatedCounter end={stat.value} suffix={stat.suffix} />
-                  </div>
-                  <div className="text-xs font-bold text-slate-600 uppercase tracking-wide text-center">
-                    {stat.mainLabel}
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-            
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.5, duration: 0.8 }}
-              className="text-xs text-slate-500 mt-6 font-medium leading-relaxed max-w-4xl mx-auto"
-            >
-              *Up to 40% potential lift based on McKinsey & Company data-driven business research (2019, 2022) and BARC big data studies. Up to 10x faster reporting based on BlackLine 2024 Finance Automation Report. Up to 8 hrs saved weekly based on EasyInsights automation research and PwC finance studies. Results vary by business type and implementation. Individual outcomes are not guaranteed.
-            </motion.p>
         </motion.div>
         
         {/* Dashboard Preview Image */}
