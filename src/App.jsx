@@ -39,6 +39,7 @@ const SiteApprove = lazy(() => import('@/pages/site/SiteApprove'));
 const SiteCare = lazy(() => import('@/pages/site/SiteCare'));
 const SiteManage = lazy(() => import('@/pages/site/SiteManage'));
 const SiteAnswer = lazy(() => import('@/pages/site/SiteAnswer'));
+const Dashboard = lazy(() => import('@/pages/site/Dashboard'));
 
 // Advanced ScrollToTop component handling both pathnames and hash links properly
 const ScrollToTop = () => {
@@ -91,6 +92,7 @@ const AnimatedRoutes = () => {
           <Route path="/blog/:slug" element={<PageTransition><BlogPost /></PageTransition>} />
           <Route path="/newsletter/confirm/:token" element={<PageTransition><NewsletterAction mode="confirm" /></PageTransition>} />
           <Route path="/newsletter/unsubscribe/:token" element={<PageTransition><NewsletterAction mode="unsubscribe" /></PageTransition>} />
+          <Route path="/dashboard" element={<PageTransition><Dashboard /></PageTransition>} />
           <Route path="/site/start" element={<PageTransition><SiteStart /></PageTransition>} />
           <Route path="/site/intake/:token" element={<PageTransition><SiteIntake /></PageTransition>} />
           <Route path="/site/changes/:token" element={<PageTransition><SiteChanges /></PageTransition>} />

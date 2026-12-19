@@ -3,7 +3,7 @@
 // After a preview the same link reopens the form filled in with their answers ("edit" mode),
 // plus a box for anything else they want changed.
 import React, { useEffect, useState } from 'react';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { Plus, Trash2, Loader2 } from 'lucide-react';
 import { Shell, Card, Field, Text, Area, Submit, Problems, Notice, api, inputClass, loadCatalog } from './ui';
 import DesignGuide from './DesignGuide';
@@ -258,6 +258,7 @@ export default function SiteIntake() {
             Thanks{lead ? `, ${lead.name.split(' ')[0]}` : ''}. {mode === 'edit' && state === 'sent' ? 'We are updating' : 'We have your details and are working on'} the {lead?.business} website now.
           </p>
           <p>Your private preview link arrives by email, usually within 20 minutes.</p>
+          {mode === 'edit' && <p><Link to="/dashboard" className="text-blue-700 font-semibold underline underline-offset-2">Back to your dashboard</Link></p>}
           <p className="text-sm text-slate-500">
             Nothing after 20 minutes? Check your Promotions, Spam or Junk folder for an email from BDO Analytics Websites, and mark it "Not spam" so the next ones reach you. Still nothing? Reply to our earlier email and we will sort it out.
           </p>
@@ -465,6 +466,7 @@ export default function SiteIntake() {
     <Shell title="Your website details">
       <form onSubmit={submit} className="space-y-6">
         <header className="space-y-2">
+          {mode === 'edit' && <Link to="/dashboard" className="inline-block text-blue-700 font-semibold underline underline-offset-2">Back to your dashboard</Link>}
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900">{mode === 'edit' ? 'Change your website' : 'Your website details'}</h1>
           <p className="text-lg text-slate-600">
             {mode === 'edit'

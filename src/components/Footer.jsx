@@ -43,6 +43,7 @@ const Footer = () => {
         { text: "About Us", to: "/about" },
         { text: "Blog", to: "/blog" },
         { text: "Contact", to: "/contact" },
+        { text: "Client sign-in", to: "/dashboard" },
         { text: "Book an OMIS demo", to: "/book-demo" },
         { text: "Privacy Policy", to: "/privacy-policy" },
         { text: "Terms of Service", to: "/terms-of-service" },
